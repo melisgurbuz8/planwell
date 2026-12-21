@@ -1,11 +1,12 @@
 # PlanWell
 
-**A personal, accessibility-first check before each workout, built from my own wearable data.**
+> **The problem:** wearables report how you slept and recovered, but they don't answer the question that matters before a workout: is today a good day for it? For people whose energy changes from day to day, that means guessing.
+
+**Tech:** Python (standard library only) · SQLite · Oura and Google Calendar APIs · HTML, CSS and JavaScript · 114 unit tests · GitHub Actions
 
 > **TL;DR**
-> - **Problem:** wearables report how I slept, but not how today's workout is likely to go.
-> - **What it does:** an hour before each workout in my calendar, it compares today's Oura data with my own similar past days and gives a green / yellow / red check with reasons and options.
-> - **Result:** in a 198-session backtest on mock data, red checks were about 6× more likely than green ones to come before a hard session. Python, 114 unit tests, [live demo](https://melisgurbuz8.github.io/planwell/).
+> - **What it does:** an hour before each workout in my calendar, it compares today's Oura data with my own similar past days and gives an accessibility-first green / yellow / red check with reasons and options.
+> - **Result:** when PlanWell said "rest may help", the workout turned out hard 67% of the time, against 11% when it said "good to go" (tested on 198 simulated past workouts). [Live demo](https://melisgurbuz8.github.io/planwell/)
 
 About an hour before a walk, Solidcore class or padel game in my Google Calendar, PlanWell compares
 today's body state from my Oura ring with my own past sessions on similar days, then gives a calm
