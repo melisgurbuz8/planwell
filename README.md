@@ -1,6 +1,6 @@
 # PlanWell
 
-> **The problem:** wearables report how you slept and recovered, but they don't answer the question that matters before a workout: is today a good day for it? For people whose energy changes from day to day, that means guessing.
+> **The problem:** wearables only report your past and present data; they don't help you plan ahead. They show how you slept and recovered, but they don't answer the question that matters before a workout: is my body ready for it today? That question matters most for people with disabilities or chronic conditions, whose limits change from day to day. As someone living with a chronic condition, I built this tool to help me plan better, and I hope it helps others too.
 
 **Tech:** Python (standard library only) · SQLite · Oura and Google Calendar APIs · HTML, CSS and JavaScript · 114 unit tests · GitHub Actions
 
