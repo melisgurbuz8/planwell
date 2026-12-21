@@ -2,6 +2,11 @@
 
 **A personal, accessibility-first check before each workout, built from my own wearable data.**
 
+> **TL;DR**
+> - **Problem:** wearables report how I slept, but not how today's workout is likely to go.
+> - **What it does:** an hour before each workout in my calendar, it compares today's Oura data with my own similar past days and gives a green / yellow / red check with reasons and options.
+> - **Result:** in a 198-session backtest on mock data, red checks were about 6× more likely than green ones to come before a hard session. Python, 114 unit tests, [live demo](https://melisgurbuz8.github.io/planwell/).
+
 About an hour before a walk, Solidcore class or padel game in my Google Calendar, PlanWell compares
 today's body state from my Oura ring with my own past sessions on similar days, then gives a calm
 green / yellow / red check with plain-language reasons and gentle options: go as planned, shorten,
@@ -16,9 +21,8 @@ and you can switch between a good, meh and rough day.
 ![Today screen: body state against my usual, and checks for the next sessions](docs/screens/today-desktop-light.png)
 
 ## Why I built it
-As someone living with POTS, I have limits on what I can do on a given day, and the same
-workout can feel very different from one day to the next. I built PlanWell for myself, to make
-scheduling my workouts easier in daily life.
+My energy varies a lot from day to day, and the same workout can feel very different from one day
+to the next. I built PlanWell for myself, to make scheduling my workouts easier in daily life.
 
 I wore a WHOOP for two years and have used an Oura ring for six months. Both gave me plenty of data
 about my past and present, but neither told me what to do with it going forward: scores like
@@ -76,6 +80,19 @@ above 125 bpm for that activity.
 - **Not medical advice.** Thresholds are personal settings; PlanWell suggests and I decide.
 - **Health math in plain code, no AI on Oura data.** The engine is deterministic Python and real data never leaves my Mac.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    oura["Oura API<br/>sleep, readiness, HRV, heart rate"] --> sync["Incremental sync"]
+    cal["Google Calendar API<br/>upcoming and past sessions"] --> sync
+    sync --> db[("SQLite<br/>data/planwell.db")]
+    db --> engine["Check engine<br/>session metrics, day features,<br/>similar days, verdict and options"]
+    engine --> ui["Web UI<br/>local server or static demo"]
+    engine --> watcher["Watcher<br/>(background jobs)"]
+    watcher --> ntfy["ntfy"] --> phone["Phone notifications"]
+```
+
 ## How a check works
 1. **Session metrics** from Oura heart rate: average and peak HR, minutes above my threshold, time in each zone, recovery.
 2. **Day features**: readiness, sleep, HRV and resting HR against my 30-day baseline, stress, steps so far, time of day.
@@ -83,6 +100,10 @@ above 125 bpm for that activity.
 4. **Verdict and options**: expected minutes above threshold against my usual, plus guard rails; options are ranked from least to most disruptive.
 
 ## Run it (Python 3.9+, no installs)
+The mock-data demo runs on any operating system. The full setup with live data uses macOS launchd for
+the background jobs, so on Windows or Linux the [live demo](https://melisgurbuz8.github.io/planwell/) or
+`--mock` mode is the easiest way in.
+
 Try it with mock data first:
 ```bash
 python3 -m planwell.mock_data
